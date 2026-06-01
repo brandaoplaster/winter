@@ -12,7 +12,7 @@ func newCommand() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "new [name]",
 		Short: "Create a new project",
-		Args:  cobra.ExactArgs(1),
+		Args:  requireExactArgs(1, "winter new <name>", "winter new myapp"),
 		RunE: func(_ *cobra.Command, args []string) error {
 			if err := validateName(args[0]); err != nil {
 				return err
